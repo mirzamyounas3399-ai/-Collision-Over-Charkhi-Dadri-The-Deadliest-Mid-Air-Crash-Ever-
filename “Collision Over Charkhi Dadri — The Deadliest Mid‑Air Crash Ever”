@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investigation Report: Collision Over Charkhi Dadri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Chosen Palette: Aviation Safety (Slate, Zinc, Amber for warnings, Red for critical) -->
+    <!-- Application Structure Plan: 
+         1. Hero Section: Immediate impact stats (349 lives).
+         2. The Flight Context: Comparison of the two aircraft involved.
+         3. The Collision Analysis: Interactive Chart showing the altitude error.
+         4. Contributing Factors: Interactive grid explaining the "Swiss Cheese Model" of this accident.
+         5. Legacy: Data on safety changes post-crash.
+         Rationale: This structure moves from the "What" (the crash) to the "How" (the mechanics) to the "Why" (causes).
+    -->
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; color: #1e293b; }
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            height: 350px; 
+            max-height: 400px; 
+        }
+        .card { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 1.5rem; }
+        .interactive-btn { transition: all 0.2s; }
+        .interactive-btn:hover { transform: translateY(-2px); }
+        .highlight-text { background-color: #fef3c7; padding: 0 4px; border-radius: 2px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header / Navigation -->
+    <header class="bg-slate-900 text-white p-4 shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold tracking-wider uppercase text-amber-500">Archive: Nov 12, 1996</h1>
+                <p class="text-xs text-slate-400">Investigation ID: VQ-763-1907</p>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium">
+                <button onclick="scrollToSection('overview')" class="hover:text-amber-400 transition">Overview</button>
+                <button onclick="scrollToSection('flights')" class="hover:text-amber-400 transition">Flight Data</button>
+                <button onclick="scrollToSection('analysis')" class="hover:text-amber-400 transition">Critical Error</button>
+                <button onclick="scrollToSection('factors')" class="hover:text-amber-400 transition">Root Causes</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-12">
+
+        <!-- SECTION 1: OVERVIEW -->
+        <section id="overview" class="animate-fade-in">
+            <div class="mb-6">
+                <h2 class="text-3xl font-bold text-slate-900">Incident Abstract</h2>
+                <p class="mt-2 text-slate-600 max-w-3xl">
+                    The collision over Charkhi Dadri remains the deadliest mid-air accident in aviation history. 
+                    This interactive report breaks down the trajectory, the communication failures, and the systemic issues that led two aircraft to occupy the same point in space and time.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="card border-l-4 border-red-600">
+                    <div class="text-xs font-bold text-slate-400 uppercase">Total Fatalities</div>
+                    <div class="text-5xl font-extrabold text-slate-900 mt-2">349</div>
+                    <div class="text-sm text-red-600 mt-1">Zero Survivors</div>
+                </div>
+                <!-- Stat Card 2 -->
+                <div class="card border-l-4 border-amber-500">
+                    <div class="text-xs font-bold text-slate-400 uppercase">Closure Speed</div>
+                    <div class="text-5xl font-extrabold text-slate-900 mt-2">~900<span class="text-xl font-normal text-slate-500">mph</span></div>
+                    <div class="text-sm text-amber-600 mt-1">Relative Velocity</div>
+                </div>
+                <!-- Stat Card 3 -->
+                <div class="card border-l-4 border-slate-500">
+                    <div class="text-xs font-bold text-slate-400 uppercase">Vertical Error</div>
+                    <div class="text-5xl font-extrabold text-slate-900 mt-2">1,000<span class="text-xl font-normal text-slate-500">ft</span></div>
+                    <div class="text-sm text-slate-600 mt-1">Altitude deviation</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: THE FLIGHTS -->
+        <section id="flights" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="col-span-1 lg:col-span-2">
+                <h2 class="text-2xl font-bold border-b pb-2 border-slate-200">The Aircraft Involved</h2>
+                <p class="mt-2 text-sm text-slate-500">Comparative analysis of the two flights operating in the Delhi Control Zone.</p>
+            </div>
+
+            <!-- Plane A -->
+            <div class="card bg-white relative overflow-hidden group hover:shadow-lg transition">
+                <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl font-black">747</div>
+                <h3 class="text-xl font-bold text-emerald-700">Saudia Flight 763</h3>
+                <div class="mt-4 space-y-3 text-sm">
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Aircraft Type</span>
+                        <span class="font-mono font-bold">Boeing 747-168B</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Phase</span>
+                        <span class="font-mono font-bold">Climbing (Departure)</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Assigned Altitude</span>
+                        <span class="font-mono font-bold">14,000 ft</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Occupants</span>
+                        <span class="font-mono font-bold">312 (289 Pass, 23 Crew)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plane B -->
+            <div class="card bg-white relative overflow-hidden group hover:shadow-lg transition">
+                <div class="absolute top-0 right-0 p-4 opacity-10 text-6xl font-black">IL-76</div>
+                <h3 class="text-xl font-bold text-blue-700">Kazakhstan Airlines 1907</h3>
+                <div class="mt-4 space-y-3 text-sm">
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Aircraft Type</span>
+                        <span class="font-mono font-bold">Ilyushin Il-76TD</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Phase</span>
+                        <span class="font-mono font-bold">Descending (Arrival)</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Assigned Altitude</span>
+                        <span class="font-mono font-bold">15,000 ft</span>
+                    </div>
+                    <div class="flex justify-between border-b border-slate-100 pb-1">
+                        <span class="text-slate-500">Occupants</span>
+                        <span class="font-mono font-bold">37 (27 Pass, 10 Crew)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Visualization: Passenger Breakdown -->
+            <div class="col-span-1 lg:col-span-2 card">
+                <h4 class="font-bold text-slate-700 mb-4">Occupant Distribution</h4>
+                <div class="flex flex-col md:flex-row items-center gap-8">
+                    <div class="chart-container" style="max-width: 300px; height: 300px;">
+                        <canvas id="passengerChart"></canvas>
+                    </div>
+                    <div class="flex-1 text-sm text-slate-600">
+                        <p class="mb-3">
+                            <strong class="text-emerald-700">Saudia 763</strong> was carrying primarily Indian migrant workers traveling to Saudi Arabia for employment. 
+                        </p>
+                        <p>
+                            <strong class="text-blue-700">Kazakhstan 1907</strong> was a charter flight carrying shoppers and traders from Chimkent. The discrepancy in passenger numbers meant the Boeing 747 bore the brunt of the human tragedy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE ANALYSIS (CRITICAL CHART) -->
+        <section id="analysis" class="bg-slate-200 p-6 rounded-xl border border-slate-300">
+            <div class="mb-4 flex flex-col md:flex-row justify-between items-start md:items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">The Fatal Descent Profile</h2>
+                    <p class="text-sm text-slate-600">Reconstruction of the vertical separation failure.</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex gap-2">
+                    <button id="btnPlanned" class="bg-white text-slate-700 px-4 py-2 rounded shadow text-sm font-bold hover:bg-slate-50">View Planned</button>
+                    <button id="btnActual" class="bg-red-600 text-white px-4 py-2 rounded shadow text-sm font-bold hover:bg-red-700">View Actual</button>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="chart-container">
+                    <canvas id="altitudeChart"></canvas>
+                </div>
+                <div class="mt-4 p-4 bg-slate-50 rounded border border-slate-200">
+                    <h4 class="font-bold text-sm text-slate-800 uppercase tracking-wide mb-2" id="scenarioTitle">Scenario Analysis</h4>
+                    <p class="text-sm text-slate-600 leading-relaxed" id="scenarioText">
+                        Select a view mode above to compare the Air Traffic Control instructions versus the actual flight path of the Kazakhstan Ilyushin.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ROOT CAUSES -->
+        <section id="factors">
+            <h2 class="text-2xl font-bold text-slate-900 mb-6">The "Swiss Cheese" Model of Failure</h2>
+            <p class="mb-6 text-slate-600">Aviations accidents are rarely caused by a single error. They are a culmination of multiple systemic failures aligning.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Factor 1 -->
+                <div class="card bg-white hover:border-amber-400 border-2 border-transparent transition cursor-pointer" onclick="highlightFactor('lang')">
+                    <div class="text-3xl mb-2">🗣️</div>
+                    <h3 class="font-bold text-slate-800">Language Barrier</h3>
+                    <p class="text-xs text-slate-500 mt-2">Kazakh pilots had limited English. Comms went through a radio operator who didn't have flight instruments in front of him.</p>
+                </div>
+                 <!-- Factor 2 -->
+                 <div class="card bg-white hover:border-amber-400 border-2 border-transparent transition cursor-pointer" onclick="highlightFactor('infra')">
+                    <div class="text-3xl mb-2">📡</div>
+                    <h3 class="font-bold text-slate-800">Outdated Radar</h3>
+                    <p class="text-xs text-slate-500 mt-2">Delhi used primary radar (showing position only) not secondary radar (showing altitude) at the time.</p>
+                </div>
+                 <!-- Factor 3 -->
+                 <div class="card bg-white hover:border-amber-400 border-2 border-transparent transition cursor-pointer" onclick="highlightFactor('corr')">
+                    <div class="text-3xl mb-2">🛣️</div>
+                    <h3 class="font-bold text-slate-800">Single Corridor</h3>
+                    <p class="text-xs text-slate-500 mt-2">Civilian flights were squeezed into one narrow corridor for BOTH departures and arrivals.</p>
+                </div>
+                 <!-- Factor 4 -->
+                 <div class="card bg-white hover:border-red-500 border-2 border-transparent transition cursor-pointer" onclick="highlightFactor('tech')">
+                    <div class="text-3xl mb-2">📟</div>
+                    <h3 class="font-bold text-slate-800">No TCAS</h3>
+                    <p class="text-xs text-slate-500 mt-2">Traffic Collision Avoidance Systems were not mandatory. TCAS would have alerted pilots to the conflict.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 card bg-slate-800 text-white">
+                <h3 class="font-bold text-amber-400 mb-2">Detailed Analysis: <span id="factorDetailTitle">Select a Factor Above</span></h3>
+                <p id="factorDetailText" class="text-sm text-slate-300">Click on the cards above to explore the specific contribution of each factor to the disaster.</p>
+            </div>
+        </section>
+
+        <footer class="mt-12 border-t border-slate-300 pt-8 text-center text-slate-500 text-sm pb-8">
+            <p>Generated based on the ICAO & DGCA Investigation Reports regarding the Charkhi Dadri Mid-Air Collision.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- Data Definitions ---
+        const colors = {
+            saudia: '#047857', // emerald-700
+            kazakh: '#1d4ed8', // blue-700
+            collision: '#dc2626', // red-600
+            text: '#1e293b'
+        };
+
+        // --- Chart 1: Passenger Breakdown (Donut) ---
+        const ctxPassenger = document.getElementById('passengerChart').getContext('2d');
+        new Chart(ctxPassenger, {
+            type: 'doughnut',
+            data: {
+                labels: ['Saudia 763 (312)', 'Kazakh 1907 (37)'],
+                datasets: [{
+                    data: [312, 37],
+                    backgroundColor: [colors.saudia, colors.kazakh],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // --- Chart 2: Altitude Profile (Line - Interactive) ---
+        const ctxAltitude = document.getElementById('altitudeChart').getContext('2d');
+        
+        // Data for "Planned" Scenario (Safe Separation)
+        const plannedSaudia = [0, 5000, 10000, 12000, 13000, 14000, 14000, 14000];
+        const plannedKazakh = [20000, 18000, 17000, 16000, 15500, 15000, 15000, 15000];
+        const labels = ['T-7', 'T-6', 'T-5', 'T-4', 'T-3', 'T-2', 'T-1', 'Collision Time'];
+
+        // Data for "Actual" Scenario (Collision)
+        const actualSaudia = [0, 5000, 10000, 12000, 13000, 13800, 14000, 14000];
+        // Kazakh plane descends BELOW 15000 to 14000
+        const actualKazakh = [20000, 18000, 17000, 16000, 15000, 14500, 14200, 14000];
+
+        const altitudeChart = new Chart(ctxAltitude, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Saudia 763 (Ascending)',
+                        data: actualSaudia,
+                        borderColor: colors.saudia,
+                        backgroundColor: colors.saudia,
+                        tension: 0.4,
+                        borderWidth: 3
+                    },
+                    {
+                        label: 'Kazakh 1907 (Descending)',
+                        data: actualKazakh,
+                        borderColor: colors.kazakh,
+                        backgroundColor: colors.kazakh,
+                        tension: 0.4,
+                        borderWidth: 3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        title: { display: true, text: 'Altitude (Feet)' },
+                        min: 10000,
+                        max: 20000
+                    }
+                },
+                plugins: {
+                    annotation: {
+                        annotations: {
+                            line1: {
+                                type: 'line',
+                                yMin: 14000,
+                                yMax: 14000,
+                                borderColor: 'rgba(0,0,0,0.2)',
+                                borderWidth: 1,
+                                borderDash: [5, 5],
+                                label: { content: 'Assigned Altitude: Saudia', enabled: true, position: 'start' }
+                            },
+                            line2: {
+                                type: 'line',
+                                yMin: 15000,
+                                yMax: 15000,
+                                borderColor: 'rgba(0,0,0,0.2)',
+                                borderWidth: 1,
+                                borderDash: [5, 5],
+                                label: { content: 'Assigned Altitude: Kazakh', enabled: true, position: 'start' }
+                            }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': ' + context.raw + ' ft';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- Interaction Logic: Scenario Toggle ---
+        const titleEl = document.getElementById('scenarioTitle');
+        const textEl = document.getElementById('scenarioText');
+
+        document.getElementById('btnPlanned').addEventListener('click', () => {
+            altitudeChart.data.datasets[0].data = plannedSaudia;
+            altitudeChart.data.datasets[1].data = plannedKazakh;
+            altitudeChart.update();
+            titleEl.textContent = "Scenario: ATC Intended Path";
+            textEl.innerHTML = "This is what SHOULD have happened. ATC instructed Kazakh 1907 to maintain <span class='font-bold'>15,000 feet</span>. Saudia 763 was cleared to <span class='font-bold'>14,000 feet</span>. A safe 1,000ft vertical separation would have prevented the disaster.";
+            titleEl.className = "font-bold text-sm text-emerald-700 uppercase tracking-wide mb-2";
+        });
+
+        document.getElementById('btnActual').addEventListener('click', () => {
+            altitudeChart.data.datasets[0].data = actualSaudia;
+            altitudeChart.data.datasets[1].data = actualKazakh;
+            altitudeChart.update();
+            titleEl.textContent = "Scenario: Actual Collision Path";
+            textEl.innerHTML = "The tragedy. Despite confirming 'Roger 150', the Kazakh pilots continued descending. They breached the 15,000ft floor. At <span class='font-bold text-red-600'>14,000 feet</span>, they intersected the Saudia flight path perfectly. Without TCAS, neither pilot knew the other was there until impact.";
+             titleEl.className = "font-bold text-sm text-red-700 uppercase tracking-wide mb-2";
+        });
+
+        // --- Interaction Logic: Root Cause Detail ---
+        const factorData = {
+            lang: {
+                title: "Communication & Language",
+                text: "The investigation revealed the Kazakh pilots had limited English proficiency. They relied on a radio operator who translated instructions. Crucially, the radio operator did not have his own set of flight instruments. He had to physically look over the pilots' shoulders to check altitude, leading to delays and potential misreading of the situation."
+            },
+            infra: {
+                title: "Radar Limitations",
+                text: "In 1996, New Delhi ATC was using 'Primary' radar. This showed the position of the planes (x,y coordinates) but relied on pilots to report their altitude via radio. Had 'Secondary Surveillance Radar' (SSR) been fully active, the controller would have seen the Kazakh plane's altitude reading of 14,000ft on his screen and could have shouted a warning earlier."
+            },
+            corr: {
+                title: "Airspace Structure",
+                text: "The Charkhi Dadri collision occurred in 'Green 450', a single air corridor used for both incoming and outgoing flights. This meant planes flew head-on at each other, separated only by altitude. After the crash, this antiquated system was scrapped for separate corridors."
+            },
+            tech: {
+                title: "Lack of TCAS",
+                text: "The Traffic Collision Avoidance System (TCAS) is a device that detects nearby transponders and gives pilots vertical orders ('Climb!' or 'Descend!'). Neither plane had it. If they had, the system would have resolved the conflict automatically, regardless of ATC or language errors."
+            }
+        };
+
+        function highlightFactor(key) {
+            const data = factorData[key];
+            if(data) {
+                document.getElementById('factorDetailTitle').textContent = data.title;
+                document.getElementById('factorDetailText').textContent = data.text;
+            }
+        }
+
+        // Initialize with Actual view
+        document.getElementById('btnActual').click();
+
+    </script>
+    
+    <!-- Visualization & Content Choices: 
+         - Overview: Simple stats to establish the scale of the tragedy immediately.
+         - Flights Section: Comparative cards + Donut chart. Goal: Humanize the numbers and show the disparity in flight size.
+         - Analysis Section: Line Chart with Toggle. Goal: Visually demonstrate the "Vertical Separation" concept which is abstract in text but clear in a chart. The toggle reinforces the "What if" aspect.
+         - Root Causes: Interactive Cards. Goal: Break down complex systemic failures into digestible chunks using the Swiss Cheese model logic.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</body>
+</html>
